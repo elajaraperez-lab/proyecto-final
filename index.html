@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Proyecto Final</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ─── Sidebar ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h2>DataPanel</h2>
+      <p>Panel de administración</p>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="nav-section">
+        <span class="nav-section__label">Principal</span>
+        <a href="index.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="productos.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Productos
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section__label">Gestión</span>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Clientes
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+          Ventas
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Reportes
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section__label">Sistema</span>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 116.93 19.07M12 2v2m0 18v2M2 12H4m16 0h2"/></svg>
+          Configuración
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Actividad
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__avatar">AL</div>
+        <div class="sidebar__user-info">
+          <p>Admin López</p>
+          <span>Administrador</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="overlay"></div>
+
+  <!-- Hamburger -->
+  <button class="sidebar-toggle" id="toggleBtn" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ─── Main Wrapper ─── -->
+  <div class="main-wrapper">
+
+    <header class="top-header">
+      <span class="top-header__title">Bienvenido al Dashboard</span>
+      <div class="top-header__actions">
+        <a href="productos.html" class="btn btn-ghost">Ver productos</a>
+        <a href="#" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nuevo registro
+        </a>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero__eyebrow">✦ Panel de control</div>
+        <h1>Resumen General del Negocio</h1>
+        <p>Monitorea en tiempo real las métricas más importantes de tu empresa, desde ventas hasta inventario y rendimiento del equipo.</p>
+        <div class="hero__actions">
+          <a href="productos.html" class="btn btn-primary">Ver listado de productos</a>
+          <a href="#" class="btn btn-ghost" style="color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.2);">Descargar reporte</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card__icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+          </div>
+          <div class="stat-card__value">$84,320</div>
+          <div class="stat-card__label">Ingresos del mes</div>
+          <div class="stat-card__change up">▲ +18.4% vs mes anterior</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <div class="stat-card__value">1,284</div>
+          <div class="stat-card__label">Productos activos</div>
+          <div class="stat-card__change up">▲ +12 nuevos esta semana</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="stat-card__value">3,741</div>
+          <div class="stat-card__label">Clientes registrados</div>
+          <div class="stat-card__change up">▲ +5.1% este mes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-card__value">96.2%</div>
+          <div class="stat-card__label">Satisfacción del cliente</div>
+          <div class="stat-card__change down">▼ -0.8% vs semana pasada</div>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="section-divider">
+        <h2>Galería Visual</h2>
+      </div>
+
+      <div class="gallery">
+        <div class="gallery-card">
+          <img src="img/dashboard.svg" alt="Análisis de ventas" class="gallery-card__img" />
+          <div class="gallery-card__body">
+            <span class="gallery-card__tag">Análisis</span>
+            <h3>Rendimiento de Ventas</h3>
+            <p>Visualización comparativa entre las ventas registradas y los objetivos mensuales establecidos para el período 2024.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/inventario.svg" alt="Gestión de inventario" class="gallery-card__img" />
+          <div class="gallery-card__body">
+            <span class="gallery-card__tag">Inventario</span>
+            <h3>Estado del Inventario</h3>
+            <p>Panel detallado con métricas de inventario, categorías de productos y valor total del stock disponible.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/equipo.svg" alt="Equipo de trabajo" class="gallery-card__img" />
+          <div class="gallery-card__body">
+            <span class="gallery-card__tag">Equipo</span>
+            <h3>Nuestro Equipo</h3>
+            <p>Conoce a los principales miembros del equipo directivo y las métricas de desempeño del capital humano.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla resumen -->
+      <div class="section-divider">
+        <h2>Últimas Transacciones</h2>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card__header">
+          <h3>Movimientos Recientes</h3>
+          <a href="productos.html" class="btn btn-ghost" style="font-size:.8rem; padding:6px 14px;">Ver todos los productos →</a>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#0041</td>
+                <td><div class="product-cell"><span class="product-dot" style="background:#4ecdc4;"></span>Laptop ProBook 450</div></td>
+                <td>Electrónicos</td>
+                <td>2</td>
+                <td>$2,399.00</td>
+                <td><span class="badge badge-green">Completado</span></td>
+                <td>26 mar 2025</td>
+              </tr>
+              <tr>
+                <td>#0040</td>
+                <td><div class="product-cell"><span class="product-dot" style="background:#6366f1;"></span>Silla Ergonómica Flex</div></td>
+                <td>Mobiliario</td>
+                <td>5</td>
+                <td>$1,745.00</td>
+                <td><span class="badge badge-amber">Pendiente</span></td>
+                <td>25 mar 2025</td>
+              </tr>
+              <tr>
+                <td>#0039</td>
+                <td><div class="product-cell"><span class="product-dot" style="background:#f59e0b;"></span>Monitor UltraWide 34"</div></td>
+                <td>Electrónicos</td>
+                <td>1</td>
+                <td>$849.00</td>
+                <td><span class="badge badge-green">Completado</span></td>
+                <td>25 mar 2025</td>
+              </tr>
+              <tr>
+                <td>#0038</td>
+                <td><div class="product-cell"><span class="product-dot" style="background:#f43f5e;"></span>Teclado Mecánico RGB</div></td>
+                <td>Periféricos</td>
+                <td>10</td>
+                <td>$1,290.00</td>
+                <td><span class="badge badge-rose">Cancelado</span></td>
+                <td>24 mar 2025</td>
+              </tr>
+              <tr>
+                <td>#0037</td>
+                <td><div class="product-cell"><span class="product-dot" style="background:#4ecdc4;"></span>Audífonos Noise Cancel</div></td>
+                <td>Audio</td>
+                <td>3</td>
+                <td>$897.00</td>
+                <td><span class="badge badge-blue">En proceso</span></td>
+                <td>24 mar 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>© 2025 DataPanel — Proyecto Final de Desarrollo Web</p>
+      <a href="productos.html">Ir a Productos →</a>
+    </footer>
+
+  </div><!-- end main-wrapper -->
+
+  <script>
+    const toggle = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>

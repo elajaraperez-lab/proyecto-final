@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos — Proyecto Final</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ─── Sidebar ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-logo">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h2>DataPanel</h2>
+      <p>Panel de administración</p>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="nav-section">
+        <span class="nav-section__label">Principal</span>
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="productos.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Productos
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section__label">Gestión</span>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Clientes
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+          Ventas
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Reportes
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section__label">Sistema</span>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 116.93 19.07M12 2v2m0 18v2M2 12H4m16 0h2"/></svg>
+          Configuración
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Actividad
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__avatar">AL</div>
+        <div class="sidebar__user-info">
+          <p>Admin López</p>
+          <span>Administrador</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="overlay"></div>
+
+  <!-- Hamburger -->
+  <button class="sidebar-toggle" id="toggleBtn" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ─── Main Wrapper ─── -->
+  <div class="main-wrapper">
+
+    <header class="top-header">
+      <span class="top-header__title">Listado de Productos</span>
+      <div class="top-header__actions">
+        <a href="index.html" class="btn btn-ghost">← Dashboard</a>
+        <a href="#" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Agregar producto
+        </a>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Page header banner -->
+      <div class="productos-header">
+        <h1>Listado de Productos</h1>
+        <p>Catálogo completo con precios, stock y estado de cada artículo registrado en el sistema.</p>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="stats-grid" style="margin-bottom: 32px;">
+        <div class="stat-card">
+          <div class="stat-card__icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <div class="stat-card__value">8</div>
+          <div class="stat-card__label">Productos en catálogo</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-card__value">6</div>
+          <div class="stat-card__label">Disponibles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-card__value">1</div>
+          <div class="stat-card__label">Stock bajo</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="stat-card__value">1</div>
+          <div class="stat-card__label">Agotados</div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="table-card">
+        <div class="table-card__header">
+          <h3>Catálogo de Productos</h3>
+          <span style="font-size:.8rem; color:var(--text-muted);">8 productos registrados</span>
+        </div>
+        <div class="table-responsive">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre del Producto</th>
+                <th>Categoría</th>
+                <th>Precio Unitario</th>
+                <th>Stock</th>
+                <th>Proveedor</th>
+                <th>Calificación</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">001</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#4ecdc4;"></span>
+                    <span class="product-name">Laptop ProBook 450 G10</span>
+                  </div>
+                </td>
+                <td>Electrónicos</td>
+                <td class="price">$1,199.99</td>
+                <td>45</td>
+                <td>TechSupply RD</td>
+                <td>⭐ 4.8</td>
+                <td><span class="badge badge-green">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">002</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#6366f1;"></span>
+                    <span class="product-name">Silla Ergonómica Flex Pro</span>
+                  </div>
+                </td>
+                <td>Mobiliario</td>
+                <td class="price">$349.00</td>
+                <td>18</td>
+                <td>OfiMuebles S.A.</td>
+                <td>⭐ 4.6</td>
+                <td><span class="badge badge-green">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">003</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#f59e0b;"></span>
+                    <span class="product-name">Monitor UltraWide 34" 144Hz</span>
+                  </div>
+                </td>
+                <td>Electrónicos</td>
+                <td class="price">$849.00</td>
+                <td>12</td>
+                <td>TechSupply RD</td>
+                <td>⭐ 4.9</td>
+                <td><span class="badge badge-green">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">004</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#f43f5e;"></span>
+                    <span class="product-name">Teclado Mecánico RGB TK900</span>
+                  </div>
+                </td>
+                <td>Periféricos</td>
+                <td class="price">$129.00</td>
+                <td>3</td>
+                <td>Peritek Import</td>
+                <td>⭐ 4.5</td>
+                <td><span class="badge badge-amber">Stock bajo</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">005</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#10b981;"></span>
+                    <span class="product-name">Audífonos Noise Cancel NC-50</span>
+                  </div>
+                </td>
+                <td>Audio</td>
+                <td class="price">$299.00</td>
+                <td>27</td>
+                <td>SoundPro Caribe</td>
+                <td>⭐ 4.7</td>
+                <td><span class="badge badge-green">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">006</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#8b5cf6;"></span>
+                    <span class="product-name">Cámara Web 4K StreamCam</span>
+                  </div>
+                </td>
+                <td>Periféricos</td>
+                <td class="price">$189.00</td>
+                <td>0</td>
+                <td>Peritek Import</td>
+                <td>⭐ 4.3</td>
+                <td><span class="badge badge-rose">Agotado</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">007</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#0ea5e9;"></span>
+                    <span class="product-name">Escritorio Ajustable StandUp</span>
+                  </div>
+                </td>
+                <td>Mobiliario</td>
+                <td class="price">$620.00</td>
+                <td>9</td>
+                <td>OfiMuebles S.A.</td>
+                <td>⭐ 4.4</td>
+                <td><span class="badge badge-green">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted); font-size:.8rem;">008</td>
+                <td>
+                  <div class="product-cell">
+                    <span class="product-dot" style="background:#ec4899;"></span>
+                    <span class="product-name">Hub USB-C 12 en 1 UltraHub</span>
+                  </div>
+                </td>
+                <td>Accesorios</td>
+                <td class="price">$89.99</td>
+                <td>52</td>
+                <td>Peritek Import</td>
+                <td>⭐ 4.6</td>
+                <td><span class="badge badge-green">Disponible</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>© 2025 DataPanel — Proyecto Final de Desarrollo Web</p>
+      <a href="index.html">← Volver al Dashboard</a>
+    </footer>
+
+  </div><!-- end main-wrapper -->
+
+  <script>
+    const toggle = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>
